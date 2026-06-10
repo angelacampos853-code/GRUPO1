@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante Coffee Break | Sabor, Café y Terraza en Juigalpa</title>
+    
+    <!-- Tailwind CSS & FontAwesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts (Lora & Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cozy: {
+                            gold: '#d97706',      /* Ámbar / Café tostado claro */
+                            orange: '#ea580c',    /* Naranja energético */
+                            brown: '#451a03',     /* Café chocolate oscuro */
+                            cream: '#fdfbf7',     /* Crema suave de fondo */
+                            soft: '#f5e6d3',      /* Trigo/Arcilla suave */
+                            forest: '#14532d'     /* Verde naturaleza de la terraza */
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Lora', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfbf7;
+            color: #451a03;
+        }
+        .font-serif-cozy {
+            font-family: 'Lora', serif;
+        }
+        .wood-pattern {
+            background-color: #fdfbf7;
+            background-image: radial-gradient(#ea580c 0.4px, transparent 0.4px), radial-gradient(#ea580c 0.4px, #fdfbf7 0.4px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+            opacity: 0.02;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cozy-orange selection:text-white">
+
+    <!-- Header / Navbar -->
+    <header class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-orange-100 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Brand Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-cozy-brown rounded-2xl flex items-center justify-center text-cozy-gold shadow-md">
+                        <i class="fas fa-mug-hot text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-extrabold tracking-tight text-cozy-brown font-serif-cozy leading-none">Coffee <span class="text-cozy-orange">Break</span></span>
+                        <span class="block text-[10px] uppercase tracking-widest text-cozy-gold font-bold mt-1">Restaurante & Terraza</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" class="text-stone-700 hover:text-cozy-orange font-medium transition-colors" data-i18n="nav_home">Inicio</a>
+                    <a href="#nosotros" class="text-stone-700 hover:text-cozy-orange font-medium transition-colors" data-i18n="nav_about">La Terraza</a>
+                    <a href="#menu" class="text-stone-700 hover:text-cozy-orange font-medium transition-colors" data-i18n="nav_menu">Menú</a>
+                    <a href="#ordenar" class="text-stone-700 hover:text-cozy-orange font-medium transition-colors" data-i18n="nav_order">Hacer Pedido</a>
+                    <a href="#contacto" class="text-stone-700 hover:text-cozy-orange font-medium transition-colors" data-i18n="nav_contact">Contacto</a>
+                    
+                    <button id="langToggle" class="bg-cozy-soft/40 border border-cozy-soft px-3 py-1.5 rounded-full text-xs font-bold text-cozy-brown hover:bg-cozy-soft transition-all flex items-center gap-2">
+                        <i class="fas fa-globe"></i> EN / ES
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center gap-2">
+                    <button id="langToggleMobile" class="bg-cozy-soft/60 px-2.5 py-1 rounded-md text-xs font-bold text-cozy-brown">EN</button>
+                    <button id="mobile-menu-btn" class="text-cozy-brown focus:outline-none p-2 rounded-lg hover:bg-cozy-soft/20">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-orange-100 shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-3">
+                <a href="#inicio" class="block py-2 px-3 rounded-lg hover:bg-cozy-soft/20 text-cozy-brown font-medium" data-i18n="nav_home">Inicio</a>
+                <a href="#nosotros" class="block py-2 px-3 rounded-lg hover:bg-cozy-soft/20 text-cozy-brown font-medium" data-i18n="nav_about">La Terraza</a>
+                <a href="#menu" class="block py-2 px-3 rounded-lg hover:bg-cozy-soft/20 text-cozy-brown font-medium" data-i18n="nav_menu">Menú</a>
+                <a href="#ordenar" class="block py-2 px-3 rounded-lg hover:bg-cozy-soft/20 text-cozy-brown font-medium" data-i18n="nav_order">Hacer Pedido</a>
+                <a href="#contacto" class="block py-2 px-3 rounded-lg hover:bg-cozy-soft/20 text-cozy-brown font-medium" data-i18n="nav_contact">Contacto</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative pt-28 pb-20 lg:pt-40 lg:pb-32 overflow-hidden bg-cozy-cream">
+        <div class="absolute inset-0 wood-pattern"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-cozy-soft/50 border border-cozy-soft px-4 py-1.5 rounded-full text-xs font-semibold text-cozy-brown tracking-wider uppercase">
+                        <i class="fas fa-map-marker-alt text-cozy-orange animate-bounce"></i> Juigalpa, Chontales (Carretera al Rama)
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-cozy-brown leading-tight font-serif-cozy">
+                        Tu punto de encuentro para <span class="text-cozy-orange">comer delicioso</span> en Juigalpa
+                    </h1>
+                    <p class="text-base sm:text-lg text-stone-650 max-w-xl mx-auto lg:mx-0 leading-relaxed" data-i18n="hero_desc">
+                        Desde desayunos típicos, exquisitos paninis y cafés premium, hasta espectaculares cortes de carne y mariscos de temporada. Disfruta del mejor ambiente climatizado o de nuestra icónica terraza con brisa natural.
+                    </p>
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#ordenar" class="bg-cozy-orange hover:bg-cozy-orange/90 text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg hover:shadow-cozy-orange/20 transform hover:-translate-y-0.5 flex items-center gap-3">
+                            <i class="fas fa-utensils"></i> <span data-i18n="hero_cta">Ver Menú y Ordenar</span>
+                        </a>
+                        <a href="https://wa.me/50586732846?text=Hola!%20Me%20gustaria%20reservar%20una%20mesa%20en%2520la%2520terraza" target="_blank" class="bg-white border-2 border-cozy-soft text-cozy-brown hover:bg-cozy-soft/30 px-8 py-4 rounded-xl font-semibold transition-all flex items-center gap-2">
+                            <i class="fas fa-chair text-cozy-gold"></i> <span data-i18n="hero_secondary">Reservar Mesa</span>
+                        </a>
+                    </div>
+                    <div class="pt-4 flex flex-wrap justify-center lg:justify-start items-center gap-6 text-stone-600">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-clock text-cozy-gold"></i>
+                            <span class="text-sm font-semibold text-cozy-brown">6:00 AM - 10:30 PM</span>
+                        </div>
+                        <div class="hidden sm:block w-px h-6 bg-stone-300"></div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-snowflake text-cozy-orange"></i>
+                            <span class="text-sm font-semibold text-cozy-brown" data-i18n="hero_ac">Áreas Climatizadas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white aspect-[4/3]">
+                        <!-- Imagen representativa de comida/café/panini exquisito -->
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover" alt="Delicious Food Steakhouse Coffee Break">
+                    </div>
+                    <!-- Badge Flotante Especial -->
+                    <div class="absolute -bottom-6 -left-6 bg-cozy-brown text-white p-5 rounded-3xl shadow-xl border-4 border-white max-w-xs hidden sm:flex items-center gap-4">
+                        <div class="w-12 h-12 bg-cozy-gold rounded-xl flex items-center justify-center text-cozy-brown flex-shrink-0 text-xl">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-cozy-gold" data-i18n="hero_badge_title">Vista Espectacular</h4>
+                            <p class="text-xs text-stone-300" data-i18n="hero_badge_desc">Terraza al aire libre con vista a las cordilleras de Amerrisque.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlight Banner: El porqué parar aquí -->
+    <section class="bg-cozy-brown text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+                <div class="flex items-center gap-4 justify-center md:justify-start">
+                    <i class="fas fa-road text-3xl text-cozy-gold"></i>
+                    <div>
+                        <h4 class="font-bold text-base" data-i18n="banner1_title">Parada Obligatoria en Carretera</h4>
+                        <p class="text-xs text-stone-300" data-i18n="banner1_desc">A la orilla de la carretera al Rama, perfecto para descansar y recargar energías.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 justify-center md:justify-start border-y border-stone-800 py-4 md:py-0 md:border-y-0 md:border-x md:px-8">
+                    <i class="fas fa-bread-slice text-3xl text-cozy-gold"></i>
+                    <div>
+                        <h4 class="font-bold text-base" data-i18n="banner2_title">Menú Todo el Día</h4>
+                        <p class="text-xs text-stone-300" data-i18n="banner2_desc">Desde desayunos súper temprano hasta cenas elegantes con cortes premium de carne.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 justify-center md:justify-start">
+                    <i class="fas fa-wifi text-3xl text-cozy-gold"></i>
+                    <div>
+                        <h4 class="font-bold text-base" data-i18n="banner3_title">Excelente Conexión</h4>
+                        <p class="text-xs text-stone-300" data-i18n="banner3_desc">Internet veloz gratis para que trabajes o planifiques tu ruta cómodamente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- La Terraza & Espacios Section -->
+    <section id="nosotros" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <div class="order-2 lg:order-1 relative">
+                    <div class="aspect-[4/3] rounded-3xl overflow-hidden shadow-xl border border-stone-200">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=800" alt="Coffee Break Terrace View" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -top-6 -right-6 w-32 h-32 bg-cozy-gold/10 rounded-full blur-2xl"></div>
+                </div>
+
+                <div class="order-1 lg:order-2 space-y-6">
+                    <span class="text-cozy-orange font-bold text-xs uppercase tracking-widest block" data-i18n="about_badge">Un Lugar Único en Chontales</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-cozy-brown font-serif-cozy" data-i18n="about_title">Disfruta de nuestra terraza en el segundo piso</h2>
+                    <p class="text-stone-600 leading-relaxed text-sm md:text-base" data-i18n="about_desc">
+                        Hemos creado espacios diseñados para cada momento de tu día. El primer piso cuenta con dos confortables salas cerradas con aire acondicionado, ideales para almuerzos de negocios, reuniones o escapar del calor de Juigalpa. En el segundo piso te espera nuestra joya: una amplia terraza al aire libre donde la brisa natural y la vista panorámica convierten cualquier plato en un recuerdo especial.
+                    </p>
+                    
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-3">
+                            <span class="w-6 h-6 bg-cozy-soft text-cozy-brown rounded-full flex items-center justify-center text-xs mt-1 flex-shrink-0"><i class="fas fa-check"></i></span>
+                            <div>
+                                <h4 class="font-bold text-cozy-brown text-sm" data-i18n="about_point1">El Panini: Nuestra Insignia</h4>
+                                <p class="text-xs text-stone-500 mt-0.5">Pan artesanal crujiente preparado al momento con ingredientes selectos.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-6 h-6 bg-cozy-soft text-cozy-brown rounded-full flex items-center justify-center text-xs mt-1 flex-shrink-0"><i class="fas fa-check"></i></span>
+                            <div>
+                                <h4 class="font-bold text-cozy-brown text-sm" data-i18n="about_point2">Cortes de Carne y Mariscos</h4>
+                                <p class="text-xs text-stone-500 mt-0.5">Desde jugosos churrascos hasta mariscos frescos cocinados con recetas exclusivas de la casa.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Menu Section -->
+    <section id="menu" class="py-20 bg-cozy-cream relative">
+        <div class="absolute inset-0 wood-pattern"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-cozy-brown font-serif-cozy" data-i18n="menu_title">Explora Nuestro Menú</h2>
+                <div class="w-16 h-1 bg-cozy-orange mx-auto rounded-full my-4"></div>
+                <p class="text-stone-600 text-sm md:text-base" data-i18n="menu_subtitle">Una exquisita fusión de panadería, café de altura nicaragüense, carnes de primera calidad y especialidades.</p>
+            </div>
+
+            <!-- Categories Tabs -->
+            <div class="flex flex-wrap justify-center gap-2 mb-12">
+                <button onclick="filterMenu('all')" class="menu-tab-btn active bg-cozy-brown text-white px-5 py-2.5 rounded-full text-xs font-bold transition-all shadow-md">Todos</button>
+                <button onclick="filterMenu('cafe')" class="menu-tab-btn bg-white border border-stone-200 text-cozy-brown hover:bg-cozy-soft/40 px-5 py-2.5 rounded-full text-xs font-bold transition-all">Cafetería & Paninis</button>
+                <button onclick="filterMenu('carnes')" class="menu-tab-btn bg-white border border-stone-200 text-cozy-brown hover:bg-cozy-soft/40 px-5 py-2.5 rounded-full text-xs font-bold transition-all">Carnes y Aves</button>
+                <button onclick="filterMenu('mariscos')" class="menu-tab-btn bg-white border border-stone-200 text-cozy-brown hover:bg-cozy-soft/40 px-5 py-2.5 rounded-full text-xs font-bold transition-all">Mariscos y Especiales</button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menu-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Item 1: Café -->
+                <div class="menu-item bg-white rounded-3xl p-6 border border-stone-100 shadow-sm flex flex-col justify-between" data-category="cafe">
+                    <div>
+                        <div class="h-48 rounded-2xl overflow-hidden mb-4 bg-stone-100">
+                            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=400" alt="Capuccino" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex justify-between items-start gap-4">
+                            <h3 class="font-bold text-lg font-serif-cozy text-cozy-brown">Café Capuccino Orgánico</h3>
+                            <span class="text-cozy-orange font-bold text-lg flex-shrink-0">C$ 95</span>
+                        </div>
+                        <p class="text-xs text-stone-500 mt-2">Café cultivado en el norte de Nicaragua, extraído con leche cremosa al vapor.</p>
+                    </div>
+                    <button onclick="addToOrder('Café Capuccino Orgánico', 95)" class="mt-6 w-full py-2.5 bg-cozy-soft/55 text-cozy-brown font-bold text-xs rounded-xl hover:bg-cozy-orange hover:text-white transition-all">Agregar a mi Pedido</button>
+                </div>
+
+                <!-- Item 2: Panini -->
+                <div class="menu-item bg-white rounded-3xl p-6 border border-stone-100 shadow-sm flex flex-col justify-between" data-category="cafe">
+                    <div>
+                        <div class="h-48 rounded-2xl overflow-hidden mb-4 bg-stone-100">
+                            <img src="https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&q=80&w=400" alt="Panini" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex justify-between items-start gap-4">
+                            <h3 class="font-bold text-lg font-serif-cozy text-cozy-brown">Panini Especial Coffee Break</h3>
+                            <span class="text-cozy-orange font-bold text-lg flex-shrink-0">C$ 180</span>
+                        </div>
+                        <p class="text-xs text-stone-500 mt-2">Pan de la casa crujiente, jamón curado, queso derretido, lechuga orgánica, tomate y aderezo secreto.</p>
+                    </div>
+                    <button onclick="addToOrder('Panini Especial Coffee Break', 180)" class="mt-6 w-full py-2.5 bg-cozy-soft/55 text-cozy-brown font-bold text-xs rounded-xl hover:bg-cozy-orange hover:text-white transition-all">Agregar a mi Pedido</button>
+                </div>
+
+                <!-- Item 3: Carne -->
+                <div class="menu-item bg-white rounded-3xl p-6 border border-stone-100 shadow-sm flex flex-col justify-between" data-category="carnes">
+                    <div>
+                        <div class="h-48 rounded-2xl overflow-hidden mb-4 bg-stone-100">
+                            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=400" alt="Churrasco" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex justify-between items-start gap-4">
+                            <h3 class="font-bold text-lg font-serif-cozy text-cozy-brown">Churrasco de Exportación</h3>
+                            <span class="text-cozy-orange font-bold text-lg flex-shrink-0">C$ 450</span>
+                        </div>
+                        <p class="text-xs text-stone-500 mt-2">Fino corte de carne de res chontaleña asado a la parrilla, acompañado de tostones, gallopinto y chimichurri casero.</p>
+                    </div>
+                    <button onclick="addToOrder('Churrasco de Exportación', 450)" class="mt-6 w-full py-2.5 bg-cozy-soft/55 text-cozy-brown font-bold text-xs rounded-xl hover:bg-cozy-orange hover:text-white transition-all">Agregar a mi Pedido</button>
+                </div>
+
+                <!-- Item 4: Pollo -->
+                <div class="menu-item bg-white rounded-3xl p-6 border border-stone-100 shadow-sm flex flex-col justify-between" data-category="carnes">
+                    <div>
+                        <div class="h-48 rounded-2xl overflow-hidden mb-4 bg-stone-100">
+                            <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&q=80&w=400" alt="Pollo Asado" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex justify-between items-start gap-4">
+                            <h3 class="font-bold text-lg font-serif-cozy text-cozy-brown">Pechuga al Grill con Champiñones</h3>
+                            <span class="text-cozy-orange font-bold text-lg flex-shrink-0">C$ 290</span>
+                        </div>
+                        <p class="text-xs text-stone-500 mt-2">Filete de pechuga jugosa bañada en crema blanca de champiñones selectos, servido con puré y ensalada.</p>
+                    </div>
+                    <button onclick="addToOrder('Pechuga con Champiñones', 290)" class="mt-6 w-full py-2.5 bg-cozy-soft/55 text-cozy-brown font-bold text-xs rounded-xl hover:bg-cozy-orange hover:text-white transition-all">Agregar a mi Pedido</button>
+                </div>
+
+                <!-- Item 5: Mariscos -->
+                <div class="menu-item bg-white rounded-3xl p-6 border border-stone-100 shadow-sm flex flex-col justify-between" data-category="mariscos">
+                    <div>
+                        <div class="h-48 rounded-2xl overflow-hidden mb-4 bg-stone-100">
+                            <img src="https://images.unsplash.com/photo-1559737607-98785c24931a?auto=format&fit=crop&q=80&w=400" alt="Camarones" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex justify-between items-start gap-4">
+                            <h3 class="font-bold text-lg font-serif-cozy text-cozy-brown">Camarones Gigantes Empanizados</h3>
+                            <span class="text-cozy-orange font-bold text-lg flex-shrink-0">C$ 380</span>
+                        </div>
+                        <p class="text-xs text-stone-500 mt-2">Camarones frescos con crujiente cobertura dorada, acompañados de salsa tártara de la casa y papas fritas rústicas.</p>
+                    </div>
+                    <button onclick="addToOrder('Camarones Empanizados', 380)" class="mt-6 w-full py-2.5 bg-cozy-soft/55 text-cozy-brown font-bold text-xs rounded-xl hover:bg-cozy-orange hover:text-white transition-all">Agregar a mi Pedido</button>
+                </div>
+
+                <!-- Item 6: Pescado -->
+                <div class="menu-item bg-white rounded-3xl p-6 border border-stone-100 shadow-sm flex flex-col justify-between" data-category="mariscos">
+                    <div>
+                        <div class="h-48 rounded-2xl overflow-hidden mb-4 bg-stone-100">
+                            <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&q=80&w=400" alt="Pescado Frito" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex justify-between items-start gap-4">
+                            <h3 class="font-bold text-lg font-serif-cozy text-cozy-brown">Pescado Entero al Estilo Tipitapa</h3>
+                            <span class="text-cozy-orange font-bold text-lg flex-shrink-0">C$ 390</span>
+                        </div>
+                        <p class="text-xs text-stone-500 mt-2">Pescado de captura fresca frito a la perfección, bañado con abundante salsa criolla de cebollas y tomates.</p>
+                    </div>
+                    <button onclick="addToOrder('Pescado Estilo Tipitapa', 390)" class="mt-6 w-full py-2.5 bg-cozy-soft/55 text-cozy-brown font-bold text-xs rounded-xl hover:bg-cozy-orange hover:text-white transition-all">Agregar a mi Pedido</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Orders / Cart (WOW FACTOR) -->
+    <section id="ordenar" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="bg-cozy-brown text-white rounded-[3rem] p-6 sm:p-12 shadow-2xl relative overflow-hidden">
+                <div class="relative z-10">
+                    <div class="text-center max-w-xl mx-auto mb-10">
+                        <span class="text-cozy-gold font-bold text-xs uppercase tracking-widest block mb-2" data-i18n="order_sub">Consolidar y Cotizar</span>
+                        <h3 class="text-3xl md:text-4xl font-extrabold font-serif-cozy" data-i18n="order_title">Arma tu Pedido Directo</h3>
+                        <p class="text-stone-300 text-xs sm:text-sm mt-3" data-i18n="order_desc">Selecciona platillos arriba para agregarlos a tu bandeja o indica tus preferencias para procesar tu orden vía WhatsApp de forma inmediata.</p>
+                    </div>
+
+                    <!-- Cart Interface -->
+                    <div class="bg-stone-900/90 rounded-2xl p-6 border border-stone-800">
+                        <h4 class="text-xs font-bold text-cozy-gold uppercase tracking-wider mb-4" data-i18n="cart_title">Tu Bandeja de Platillos</h4>
+                        
+                        <div id="cart-items" class="space-y-4 max-h-60 overflow-y-auto pr-2">
+                            <!-- Empty Cart Message -->
+                            <p id="empty-cart-msg" class="text-stone-400 text-sm italic text-center py-6" data-i18n="cart_empty">Tu bandeja está vacía. Haz clic en "Agregar" en cualquiera de nuestros platillos del menú.</p>
+                        </div>
+
+                        <!-- Reservation Addition (Optional) -->
+                        <div class="mt-6 pt-6 border-t border-stone-850 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-stone-400 text-[11px] uppercase font-bold tracking-wider mb-1.5" data-i18n="form_place">¿Dónde deseas comer?</label>
+                                <select id="order-type" class="w-full bg-stone-950 text-white text-xs border border-stone-800 rounded-xl px-4 py-3 focus:outline-none focus:border-cozy-gold">
+                                    <option value="Terraza" data-es="En la Terraza al Aire Libre" data-en="At Open-Air Terrace">En la Terraza al Aire Libre</option>
+                                    <option value="Interior" data-es="En Sala Privada con A/C" data-en="In Private Room with AC">En Sala Privada con A/C</option>
+                                    <option value="Llevar" data-es="Para llevar (Pasar trayendo)" data-en="To-Go (Pick Up)">Para llevar (Pasar trayendo)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-stone-400 text-[11px] uppercase font-bold tracking-wider mb-1.5" data-i18n="form_time">Hora estimada de llegada</label>
+                                <input type="time" id="order-time" class="w-full bg-stone-950 text-white text-xs border border-stone-800 rounded-xl px-4 py-3 focus:outline-none focus:border-cozy-gold">
+                            </div>
+                        </div>
+
+                        <!-- Summary Display -->
+                        <div class="mt-8 pt-6 border-t border-stone-800 flex flex-col sm:flex-row justify-between items-center gap-4">
+                            <div class="text-center sm:text-left">
+                                <span class="text-xs text-stone-400 block" data-i18n="cart_total">Total Estimado</span>
+                                <span class="text-3xl font-black text-cozy-gold" id="cart-total-display">C$ 0.00</span>
+                                <span class="text-[10px] text-stone-400 block" id="cart-usd-display">≈ $0.00 USD</span>
+                            </div>
+                            <button onclick="sendWhatsAppOrder()" class="w-full sm:w-auto bg-cozy-orange hover:bg-cozy-orange/95 text-white px-8 py-4 rounded-xl font-bold transition-all shadow-md flex items-center justify-center gap-2 text-sm">
+                                <i class="fab fa-whatsapp text-lg"></i> <span data-i18n="cart_btn_send">Enviar Pedido a WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Decorative Elements -->
+                <div class="absolute -top-12 -right-12 w-48 h-48 bg-cozy-orange/10 rounded-full blur-3xl"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Contact -->
+    <section id="contacto" class="py-20 bg-cozy-cream border-t border-orange-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <div class="space-y-6">
+                    <span class="text-cozy-orange font-bold text-xs uppercase tracking-widest block" data-i18n="contact_badge">Ubicación Estratégica</span>
+                    <h2 class="text-3xl font-extrabold text-cozy-brown font-serif-cozy" data-i18n="contact_title">Visítanos en Juigalpa</h2>
+                    <p class="text-stone-600 leading-relaxed text-sm md:text-base" data-i18n="contact_desc">
+                        Estamos convenientemente ubicados a orillas de la transitada Carretera al Rama, en la pujante ciudad de Juigalpa, Chontales. El sitio ideal de descanso y excelente gastronomía para familias locales, empresarios y viajeros del Caribe.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-cozy-soft flex items-center justify-center text-cozy-orange flex-shrink-0 mt-0.5">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-cozy-brown text-sm" data-i18n="contact_address_label">Dirección</h4>
+                                <p class="text-xs text-stone-500 mt-1">Carretera al Rama (NIC-7), Juigalpa, Chontales, Nicaragua.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-cozy-soft flex items-center justify-center text-cozy-orange flex-shrink-0 mt-0.5">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-cozy-brown text-sm">WhatsApp / Teléfono</h4>
+                                <p class="text-xs text-stone-500 mt-1">+505 8673 2846 / +505 2512 2598</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Maps Placeholder/Real Feel -->
+                <div class="rounded-3xl overflow-hidden border border-cozy-soft shadow-lg h-96 relative">
+                    <div class="absolute inset-0 bg-stone-200 flex flex-col items-center justify-center p-8 text-center bg-cover bg-center" style="background-image: linear-gradient(rgba(253, 251, 247, 0.92), rgba(253, 251, 247, 0.92)), url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=800');">
+                        <i class="fas fa-route text-5xl text-cozy-orange mb-4 animate-bounce"></i>
+                        <h4 class="font-bold text-cozy-brown font-serif-cozy text-xl">Ubicados en Carretera Principal</h4>
+                        <p class="text-xs text-stone-600 max-w-sm mt-2">Parada perfecta de paso entre Managua y el Caribe nicaragüense.</p>
+                        <a href="https://maps.google.com" target="_blank" class="mt-6 bg-cozy-brown hover:bg-cozy-brown/90 text-white font-bold px-6 py-2.5 rounded-xl text-xs tracking-wider uppercase transition-colors">
+                            Ver Ubicación Exacta
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-cozy-brown text-white pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12 border-b border-stone-800 pb-12">
+                <div>
+                    <h3 class="text-xl font-bold font-serif-cozy text-cozy-gold mb-4">Restaurante Coffee Break</h3>
+                    <p class="text-stone-300 text-xs leading-relaxed max-w-xs" data-i18n="footer_desc">El lugar ideal en Juigalpa para disfrutar de platillos gourmet, desayunos frescos y un café nicaragüense inmejorable.</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4" data-i18n="footer_links">Menú Rápido</h4>
+                    <ul class="space-y-2 text-stone-400 text-xs">
+                        <li><a href="#inicio" class="hover:text-cozy-gold transition-colors">Inicio</a></li>
+                        <li><a href="#nosotros" class="hover:text-cozy-gold transition-colors">La Terraza</a></li>
+                        <li><a href="#menu" class="hover:text-cozy-gold transition-colors">Nuestro Menú</a></li>
+                        <li><a href="#ordenar" class="hover:text-cozy-gold transition-colors">Hacer Pedido</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Contacto Directo</h4>
+                    <ul class="space-y-3 text-stone-400 text-xs">
+                        <li class="flex items-center gap-2"><i class="fab fa-whatsapp text-cozy-gold"></i> +505 8673 2846</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-phone text-cozy-gold"></i> +505 2512 2598 (Fijo)</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-map-marker-alt text-cozy-gold"></i> Carretera al Rama, Juigalpa.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+                <p class="text-stone-500 text-[11px]">&copy; 2026 Restaurante Coffee Break Juigalpa. Todos los derechos reservados.</p>
+                <div class="flex gap-4 text-stone-400 text-xs">
+                    <a href="https://facebook.com" target="_blank" class="hover:text-white transition-colors"><i class="fab fa-facebook-f text-lg"></i></a>
+                    <a href="https://instagram.com" target="_blank" class="hover:text-white transition-colors"><i class="fab fa-instagram text-lg"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky Menu Call -->
+    <div class="fixed bottom-0 inset-x-0 bg-white border-t border-orange-100 p-4 flex justify-between items-center z-40 md:hidden shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+        <div>
+            <span class="text-[9px] text-stone-500 uppercase block font-semibold">Desayunos y Platos Fuertes</span>
+            <span class="text-base font-bold text-cozy-orange">Abierto <span class="text-xs text-stone-550 font-normal">desde las 6:00 AM</span></span>
+        </div>
+        <a href="https://wa.me/50586732846" target="_blank" class="bg-cozy-orange text-white font-bold px-5 py-3 rounded-xl text-xs shadow-md flex items-center gap-2">
+            <i class="fab fa-whatsapp"></i> Reservar Mesa
+        </a>
+    </div>
+
+    <!-- Live Logic Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Mobile Menu Toggle
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Interactive Live Cart & Pre-Order Logic
+            window.cart = [];
+            const exchangeRate = 36.8; // USD/NIO standard approximate exchange rate
+
+            window.addToOrder = function(itemName, priceNIO) {
+                // Find if item already in cart
+                const existing = window.cart.find(i => i.name === itemName);
+                if (existing) {
+                    existing.qty += 1;
+                } else {
+                    window.cart.push({ name: itemName, price: priceNIO, qty: 1 });
+                }
+                updateCartUI();
+                
+                // Visual toast feedback (Optional)
+                const scrollTarget = document.getElementById('ordenar');
+                if(scrollTarget) {
+                    scrollTarget.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+
+            window.removeFromCart = function(index) {
+                window.cart.splice(index, 1);
+                updateCartUI();
+            }
+
+            window.changeQty = function(index, delta) {
+                window.cart[index].qty += delta;
+                if (window.cart[index].qty <= 0) {
+                    window.cart.splice(index, 1);
+                }
+                updateCartUI();
+            }
+
+            function updateCartUI() {
+                const container = document.getElementById('cart-items');
+                const emptyMsg = document.getElementById('empty-cart-msg');
+                const totalDisplay = document.getElementById('cart-total-display');
+                const usdDisplay = document.getElementById('cart-usd-display');
+                
+                if (window.cart.length === 0) {
+                    container.innerHTML = '';
+                    container.appendChild(emptyMsg);
+                    emptyMsg.classList.remove('hidden');
+                    totalDisplay.innerText = "C$ 0.00";
+                    usdDisplay.innerText = "≈ $0.00 USD";
+                    return;
+                }
+
+                emptyMsg.classList.add('hidden');
+                container.innerHTML = '';
+
+                let total = 0;
+                window.cart.forEach((item, index) => {
+                    const subtotal = item.price * item.qty;
+                    total += subtotal;
+
+                    const row = document.createElement('div');
+                    row.className = "flex justify-between items-center bg-stone-950 p-3 rounded-xl border border-stone-850 gap-4";
+                    row.innerHTML = `
+                        <div>
+                            <span class="text-xs font-bold text-white block">${item.name}</span>
+                            <span class="text-[10px] text-cozy-gold block">C$ ${item.price} c/u</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="flex items-center bg-stone-900 border border-stone-800 rounded-lg overflow-hidden">
+                                <button onclick="window.changeQty(${index}, -1)" class="px-2.5 py-1 text-white hover:bg-cozy-orange text-xs">-</button>
+                                <span class="px-2.5 text-xs font-bold text-white">${item.qty}</span>
+                                <button onclick="window.changeQty(${index}, 1)" class="px-2.5 py-1 text-white hover:bg-cozy-orange text-xs">+</button>
+                            </div>
+                            <span class="text-xs font-bold text-cozy-gold w-16 text-right">C$ ${subtotal}</span>
+                            <button onclick="window.removeFromCart(${index})" class="text-stone-500 hover:text-red-500 text-xs ml-2"><i class="fas fa-trash"></i></button>
+                        </div>
+                    `;
+                    container.appendChild(row);
+                });
+
+                totalDisplay.innerText = `C$ ${total.toFixed(2)}`;
+                const totalUSD = total / exchangeRate;
+                usdDisplay.innerText = `≈ $${totalUSD.toFixed(2)} USD`;
+            }
+
+            // Filter Menu Category Logic
+            window.filterMenu = function(category) {
+                const items = document.querySelectorAll('.menu-item');
+                const buttons = document.querySelectorAll('.menu-tab-btn');
+
+                // Adjust Active Tab Styles
+                buttons.forEach(btn => {
+                    btn.classList.remove('bg-cozy-brown', 'text-white', 'active');
+                    btn.classList.add('bg-white', 'border', 'border-stone-200', 'text-cozy-brown');
+                });
+
+                const clickedBtn = event.currentTarget;
+                clickedBtn.classList.remove('bg-white', 'border', 'border-stone-200', 'text-cozy-brown');
+                clickedBtn.classList.add('bg-cozy-brown', 'text-white', 'active');
+
+                // Show/Hide items
+                items.forEach(item => {
+                    if (category === 'all' || item.getAttribute('data-category') === category) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            }
+
+            // Send WhatsApp Structured Message
+            window.sendWhatsAppOrder = function() {
+                const orderTypeSelect = document.getElementById('order-type');
+                const orderTime = document.getElementById('order-time').value || "No especificada";
+                const selectedType = orderTypeSelect.options[orderTypeSelect.selectedIndex];
+                
+                const typeText = currentLang === 'es' ? selectedType.getAttribute('data-es') : selectedType.getAttribute('data-en');
+
+                if (window.cart.length === 0) {
+                    alert(currentLang === 'es' ? 'Por favor agrega al menos un plato a tu pedido antes de enviar.' : 'Please add at least one dish to your order before sending.');
+                    return;
+                }
+
+                let total = 0;
+                let itemsList = "";
+                window.cart.forEach(item => {
+                    const sub = item.price * item.qty;
+                    total += sub;
+                    itemsList += `🔸 ${item.qty}x ${item.name} (C$ ${sub})\n`;
+                });
+
+                let msg = "";
+                if (currentLang === 'es') {
+                    msg = `☕ ¡Hola Coffee Break Juigalpa! Quisiera realizar una cotización de pedido:\n\n${itemsList}\n📍 Preferencia: ${typeText}\n🕒 Hora de llegada: ${orderTime}\n\n💰 Total estimado: C$ ${total.toFixed(2)} (aprox. $${(total/exchangeRate).toFixed(2)} USD)\n\n¿Me confirman si tienen todo listo a esa hora? ¡Gracias!`;
+                } else {
+                    msg = `☕ Hello Coffee Break Juigalpa! I'd like to place an order inquiry:\n\n${itemsList}\n📍 Preference: ${typeText}\n🕒 ETA: ${orderTime}\n\n💰 Estimated Total: C$ ${total.toFixed(2)} (approx. $${(total/exchangeRate).toFixed(2)} USD)\n\nCan you confirm availability? Thank you!`;
+                }
+
+                const encoded = encodeURIComponent(msg);
+                window.open(`https://wa.me/50586732846?text=${encoded}`, '_blank');
+            }
+
+            // Translation Engine
+            const translations = {
+                es: {
+                    nav_home: "Inicio",
+                    nav_about: "La Terraza",
+                    nav_menu: "Menú",
+                    nav_order: "Hacer Pedido",
+                    nav_contact: "Contacto",
+                    hero_desc: "Desde desayunos típicos, exquisitos paninis y cafés premium, hasta espectaculares cortes de carne y mariscos de temporada. Disfruta del mejor ambiente climatizado o de nuestra icónica terraza con brisa natural.",
+                    hero_cta: "Ver Menú y Ordenar",
+                    hero_secondary: "Reservar Mesa",
+                    hero_ac: "Áreas Climatizadas",
+                    hero_badge_title: "Vista Espectacular",
+                    hero_badge_desc: "Terraza al aire libre con vista a las cordilleras de Amerrisque.",
+                    banner1_title: "Parada Obligatoria en Carretera",
+                    banner1_desc: "A la orilla de la carretera al Rama, perfecto para descansar y recargar energías.",
+                    banner2_title: "Menú Todo el Día",
+                    banner2_desc: "Desde desayunos súper temprano hasta cenas elegantes con cortes premium de carne.",
+                    banner3_title: "Excelente Conexión",
+                    banner3_desc: "Internet veloz gratis para que trabajes o planifiques tu ruta cómodamente.",
+                    about_badge: "Un Lugar Único en Chontales",
+                    about_title: "Disfruta de nuestra terraza en el segundo piso",
+                    about_desc: "Hemos creado espacios diseñados para cada momento de tu día. El primer piso cuenta con dos confortables salas cerradas con aire acondicionado, ideales para almuerzos de negocios, reuniones o escapar del calor de Juigalpa. En el segundo piso te espera nuestra joya: una amplia terraza al aire libre donde la brisa natural y la vista panorámica convierten cualquier plato en un recuerdo especial.",
+                    about_point1: "El Panini: Nuestra Insignia",
+                    about_point2: "Cortes de Carne y Mariscos",
+                    menu_title: "Explora Nuestro Menú",
+                    menu_subtitle: "Una exquisita fusión de panadería, café de altura nicaragüense, carnes de primera calidad y especialidades.",
+                    order_sub: "Consolidar y Cotizar",
+                    order_title: "Arma tu Pedido Directo",
+                    order_desc: "Selecciona platillos arriba para agregarlos a tu bandeja o indica tus preferencias para procesar tu orden vía WhatsApp de forma inmediata.",
+                    cart_title: "Tu Bandeja de Platillos",
+                    cart_empty: "Tu bandeja está vacía. Haz clic en \"Agregar\" en cualquiera de nuestros platillos del menú.",
+                    form_place: "¿Dónde deseas comer?",
+                    form_time: "Hora estimada de llegada",
+                    cart_total: "Total Estimado",
+                    cart_btn_send: "Enviar Pedido a WhatsApp",
+                    contact_badge: "Ubicación Estratégica",
+                    contact_title: "Visítanos en Juigalpa",
+                    contact_desc: "Estamos convenientemente ubicados a orillas de la transitada Carretera al Rama, en la pujante ciudad de Juigalpa, Chontales. El sitio ideal de descanso y excelente gastronomía para familias locales, empresarios y viajeros del Caribe.",
+                    contact_address_label: "Dirección",
+                    footer_desc: "El lugar ideal en Juigalpa para disfrutar de platillos gourmet, desayunos frescos y un café nicaragüense inmejorable.",
+                    footer_links: "Menú Rápido"
+                },
+                en: {
+                    nav_home: "Home",
+                    nav_about: "The Terrace",
+                    nav_menu: "Menu",
+                    nav_order: "Order Online",
+                    nav_contact: "Contact",
+                    hero_desc: "From traditional breakfast, delicious paninis and premium coffee, to premium beef steaks and seasonal seafood. Enjoy our cozy air-conditioned rooms or our iconic breeze-friendly terrace.",
+                    hero_cta: "View Menu & Order",
+                    hero_secondary: "Book a Table",
+                    hero_ac: "Air-Conditioned Areas",
+                    hero_badge_title: "Scenic Views",
+                    hero_badge_desc: "Open-air terrace overlooking the Amerrisque mountains.",
+                    banner1_title: "Perfect Road Stop",
+                    banner1_desc: "Right next to El Rama highway, ideal for rest and refueling.",
+                    banner2_title: "All-Day Menu",
+                    banner2_desc: "From early morning breakfast to elegant dinners with premium meat cuts.",
+                    banner3_title: "Great Connection",
+                    banner3_desc: "Free high-speed WiFi to work or map your route comfortably.",
+                    about_badge: "A Unique Place in Chontales",
+                    about_title: "Enjoy our beautiful second floor terrace",
+                    about_desc: "We have created spaces designed for every moment of your day. The first floor features two comfortable air-conditioned indoor rooms, perfect for business meetings, lunch, or escaping Juigalpa's heat. On the second floor, our crown jewel awaits: a spacious open-air terrace where natural breeze and panoramic mountain views make any dish a special memory.",
+                    about_point1: "The Panini: Our Signature Dish",
+                    about_point2: "Steaks & Fresh Seafood",
+                    menu_title: "Explore Our Menu",
+                    menu_subtitle: "An exquisite fusion of baking, high-altitude Nicaraguan coffee, premium meats, and specialties.",
+                    order_sub: "Consolidate & Quote",
+                    order_title: "Build Your Direct Order",
+                    order_desc: "Select items from the menu above to add them to your tray or specify your preferences to process your order instantly via WhatsApp.",
+                    cart_title: "Your Order Tray",
+                    cart_empty: "Your tray is empty. Click \"Agregar\" on any menu item above.",
+                    form_place: "Where would you like to eat?",
+                    form_time: "Estimated Time of Arrival (ETA)",
+                    cart_total: "Estimated Total",
+                    cart_btn_send: "Send Order to WhatsApp",
+                    contact_badge: "Strategic Location",
+                    contact_title: "Visit Us in Juigalpa",
+                    contact_desc: "Conveniently located by the busy Carretera al Rama in the thriving city of Juigalpa, Chontales. The perfect spot for resting and enjoying top-tier local gastronomy for families, business, and Caribbean travelers.",
+                    contact_address_label: "Address",
+                    footer_desc: "The perfect spot in Juigalpa for enjoying gourmet dishes, fresh breakfast, and unbeatable Nicaraguan coffee.",
+                    footer_links: "Quick Links"
+                }
+            };
+
+            let currentLang = 'es';
+            const langToggles = [document.getElementById('langToggle'), document.getElementById('langToggleMobile')];
+
+            function updateLang() {
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (translations[currentLang][key]) {
+                        el.innerText = translations[currentLang][key];
+                    }
+                });
+                
+                // Translate dynamic select placeholder tags
+                const selectEl = document.getElementById('order-type');
+                if (selectEl) {
+                    Array.from(selectEl.options).forEach(opt => {
+                        opt.text = currentLang === 'es' ? opt.getAttribute('data-es') : opt.getAttribute('data-en');
+                    });
+                }
+            }
+
+            langToggles.forEach(toggle => {
+                if(toggle) {
+                    toggle.addEventListener('click', () => {
+                        currentLang = currentLang === 'es' ? 'en' : 'es';
+                        updateLang();
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

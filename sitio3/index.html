@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Élite Boutique | Moda Exclusiva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .hero-gradient { background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=1600'); background-size: cover; background-position: center; }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900">
+
+    <!-- Navegación -->
+    <nav class="flex justify-between items-center py-6 px-10 bg-white sticky top-0 z-50 shadow-sm">
+        <h1 class="text-2xl font-bold tracking-tighter uppercase">Élite Boutique</h1>
+        <div class="space-x-8 hidden md:flex font-medium uppercase text-sm">
+            <a href="#" class="hover:text-stone-500">Colección</a>
+            <a href="#" class="hover:text-stone-500">Servicios</a>
+            <a href="#" class="hover:text-stone-500">Contacto</a>
+        </div>
+        <a href="https://wa.me/50586732846?text=Hola,%20me%20gustaría%20agendar%20una%20cita%20VIP" class="bg-black text-white px-6 py-2 rounded-full hover:bg-stone-800 transition">Cita VIP</a>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero-gradient h-[80vh] flex flex-col justify-center items-center text-white text-center px-4">
+        <h2 class="text-5xl md:text-7xl font-light mb-6">El arte de vestir bien</h2>
+        <p class="text-lg max-w-2xl mb-8">Selección curada de marcas internacionales y diseño de autor para quienes buscan la distinción.</p>
+        <button class="border border-white px-8 py-3 hover:bg-white hover:text-black transition">Explorar Catálogo</button>
+    </header>
+
+    <!-- Sección Destacada -->
+    <section class="py-20 px-10 max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <h3 class="text-4xl font-light mb-6">Estilo Personalizado</h3>
+                <p class="text-stone-600 mb-8 leading-relaxed">No solo vendemos ropa, diseñamos tu imagen. Agenda una sesión privada con nuestros consultores de moda para encontrar las piezas que realzan tu personalidad.</p>
+                <a href="https://wa.me/50586732846?text=Hola,%20quisiera%20asesoría%20de%20estilo%20personalizada" class="font-bold border-b-2 border-black pb-1 hover:text-stone-500">AGENDAR CONSULTORÍA</a>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=600" class="rounded-lg shadow-lg" alt="Moda">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=600" class="rounded-lg shadow-lg mt-10" alt="Moda">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-300 py-16 px-10 text-center">
+        <h4 class="text-white text-xl mb-4">Élite Boutique</h4>
+        <p>Juigalpa, Chontales, Nicaragua</p>
+        <div class="mt-8 space-x-6">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+        </div>
+        <p class="mt-8 text-sm italic">&copy; 2026 Élite Boutique - Propiedad Exclusiva</p>
+    </footer>
+
+    <script>
+        // Smooth scroll para enlaces
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>

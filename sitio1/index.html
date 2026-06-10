@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospedaje y Café Ruiz | Encanto Colonial en Granada, Nicaragua</title>
+    
+    <!-- Tailwind CSS & FontAwesome Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts (Playfair Display for colonial serif headers, Inter for interface text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        colonial: {
+                            gold: '#d97706',      /* Oro viejo colonial */
+                            terracotta: '#c2410c',/* Arcilla / Teja de barro */
+                            teal: '#0f766e',      /* Verde esmeralda de jardín */
+                            dark: '#1c1917',      /* Madera oscura de cedro */
+                            cream: '#fcfbf7',     /* Fondo crema suave */
+                            clay: '#f5ebe0',      /* Trigo claro */
+                            accent: '#854d0e'     /* Café de Granada */
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcfbf7;
+            color: #1c1917;
+        }
+        .font-serif-colonial {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Geometric colonial floor tile background subtle pattern */
+        .colonial-pattern {
+            background-color: #fcfbf7;
+            background-image: radial-gradient(#c2410c 0.5px, transparent 0.5px), radial-gradient(#c2410c 0.5px, #fcfbf7 0.5px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+            opacity: 0.04;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-colonial-terracotta selection:text-white">
+
+    <!-- Header / Navbar -->
+    <header class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-stone-200 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                
+                <!-- Brand Logo & Colonial Badge -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 bg-colonial-terracotta rounded-xl flex items-center justify-center text-white shadow-md transform rotate-3">
+                        <i class="fas fa-hotel text-lg -rotate-3"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-bold tracking-tight text-stone-900 font-serif-colonial leading-none">Hospedaje & Café <span class="text-colonial-terracotta">Ruiz</span></span>
+                        <span class="block text-[10px] uppercase tracking-widest text-colonial-teal font-extrabold mt-1">Calle La Calzada • Granada</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" class="text-stone-700 hover:text-colonial-terracotta font-medium transition-colors" data-i18n="nav_home">Inicio</a>
+                    <a href="#habitaciones" class="text-stone-700 hover:text-colonial-terracotta font-medium transition-colors" data-i18n="nav_rooms">Habitaciones</a>
+                    <a href="#amenidades" class="text-stone-700 hover:text-colonial-terracotta font-medium transition-colors" data-i18n="nav_amenities">Servicios</a>
+                    <a href="#reservar" class="text-stone-700 hover:text-colonial-terracotta font-medium transition-colors" data-i18n="nav_calc">Calcular Estadía</a>
+                    <a href="#contacto" class="text-stone-700 hover:text-colonial-terracotta font-medium transition-colors" data-i18n="nav_contact">Contacto</a>
+                    
+                    <!-- Language Switcher -->
+                    <button id="langToggle" class="bg-colonial-clay/50 border border-stone-200 px-3 py-1.5 rounded-full text-xs font-bold text-colonial-accent hover:bg-colonial-clay transition-all flex items-center gap-2">
+                        <i class="fas fa-globe"></i> EN / ES
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu and Lang Button -->
+                <div class="md:hidden flex items-center gap-2">
+                    <button id="langToggleMobile" class="bg-colonial-clay/50 px-2.5 py-1 rounded-md text-xs font-bold text-colonial-accent border border-stone-200">EN</button>
+                    <button id="mobile-menu-btn" class="text-stone-900 focus:outline-none p-2 rounded-lg hover:bg-stone-100">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Expandable Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-stone-200 shadow-lg animate-fade-in">
+            <div class="px-4 pt-2 pb-6 space-y-3">
+                <a href="#inicio" class="block py-2 px-3 rounded-lg hover:bg-stone-50 text-stone-900 font-medium" data-i18n="nav_home">Inicio</a>
+                <a href="#habitaciones" class="block py-2 px-3 rounded-lg hover:bg-stone-50 text-stone-900 font-medium" data-i18n="nav_rooms">Habitaciones</a>
+                <a href="#amenidades" class="block py-2 px-3 rounded-lg hover:bg-stone-50 text-stone-900 font-medium" data-i18n="nav_amenities">Servicios</a>
+                <a href="#reservar" class="block py-2 px-3 rounded-lg hover:bg-stone-50 text-stone-900 font-medium" data-i18n="nav_calc">Calcular Estadía</a>
+                <a href="#contacto" class="block py-2 px-3 rounded-lg hover:bg-stone-50 text-stone-900 font-medium" data-i18n="nav_contact">Contacto</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative pt-28 pb-20 lg:pt-40 lg:pb-32 overflow-hidden bg-stone-50">
+        <div class="absolute inset-0 colonial-pattern"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-stone-200/65 border border-stone-300/40 px-3.5 py-1.5 rounded-full text-xs font-semibold text-stone-800 tracking-wider uppercase mx-auto lg:mx-0">
+                        <i class="fas fa-map-marker-alt text-colonial-terracotta"></i> Calle La Calzada, Granada, Nicaragua
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-stone-900 leading-tight font-serif-colonial">
+                        Tu oasis colonial en el <span class="text-colonial-terracotta font-serif-colonial">corazón de Granada</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-stone-600 max-w-lg mx-auto lg:mx-0 leading-relaxed" data-i18n="hero_desc">
+                        Descubre la calidez y hospitalidad nicaragüense auténtica. Habitaciones cómodas y frescas, exuberantes patios internos, jardín natural y el mejor café recién colado.
+                    </p>
+                    
+                    <!-- Direct Action Buttons -->
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-2">
+                        <a href="https://wa.me/50584524110?text=Hola!%20Me%20interesa%20hacer%20una%20reserva%20directa%20en%20el%20hospedaje" target="_blank" class="bg-colonial-teal hover:bg-colonial-teal/90 text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg hover:shadow-colonial-teal/20 transform hover:-translate-y-0.5 flex items-center gap-3">
+                            <i class="fab fa-whatsapp text-lg"></i> <span data-i18n="hero_cta">Reservar Directo por WhatsApp</span>
+                        </a>
+                        <a href="#habitaciones" class="bg-white border-2 border-stone-200 text-stone-800 hover:bg-stone-50 px-8 py-4 rounded-xl font-semibold transition-all shadow-sm" data-i18n="hero_secondary">Ver Habitaciones</a>
+                    </div>
+                    
+                    <!-- Social Trust Indicators -->
+                    <div class="pt-4 flex flex-wrap justify-center lg:justify-start items-center gap-6">
+                        <div class="flex items-center gap-2 text-stone-600">
+                            <i class="fas fa-star text-amber-500 text-sm"></i>
+                            <span class="font-bold text-stone-800">8.3 / 10</span>
+                            <span class="text-xs text-stone-500">(Booking.com)</span>
+                        </div>
+                        <div class="hidden sm:block w-px h-6 bg-stone-300"></div>
+                        <div class="flex items-center gap-2 text-stone-600">
+                            <i class="fas fa-shield-alt text-colonial-teal"></i>
+                            <span class="text-xs font-semibold text-stone-800" data-i18n="hero_trust">Garantía de Mejor Precio Directo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Beautiful Colonial Images Side -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] bg-stone-100">
+                        <img src="https://images.unsplash.com/photo-1590053541678-9a4014d97f24?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover" alt="Colonial Patio Granada">
+                    </div>
+                    
+                    <!-- Float Card: Real review from Booking -->
+                    <div class="absolute -bottom-6 -left-6 bg-white p-5 rounded-2xl shadow-xl border border-stone-150 max-w-xs hidden sm:flex items-start gap-3">
+                        <div class="w-10 h-10 bg-colonial-clay text-colonial-terracotta rounded-full flex items-center justify-center flex-shrink-0 text-sm">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-stone-600 italic">"El trato de Doña Amparo es simplemente insuperable. Un lugar super céntrico, limpio y cómodo."</p>
+                            <span class="text-[10px] font-bold text-stone-400 block mt-1">— Claudia, Argentina</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Direct Booking Discount Banner -->
+    <section class="bg-colonial-terracotta text-white py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                <div class="flex flex-col sm:flex-row items-center gap-3">
+                    <i class="fas fa-percentage text-2xl text-colonial-gold animate-bounce"></i>
+                    <div>
+                        <h4 class="font-bold text-base sm:text-lg" data-i18n="direct_title">¿Por qué reservar directamente en nuestro sitio?</h4>
+                        <p class="text-stone-100 text-xs sm:text-sm" data-i18n="direct_desc">Evitas las comisiones del 20% de Booking.com y garantizas tarifas de mochilero exclusivas.</p>
+                    </div>
+                </div>
+                <a href="#reservar" class="bg-white text-colonial-terracotta hover:bg-stone-100 font-bold px-6 py-2.5 rounded-lg text-xs transition-all shadow-md uppercase tracking-wider flex items-center gap-2">
+                    <i class="fas fa-calculator"></i> <span data-i18n="direct_btn">Cotizar Estadía</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Gallery Section -->
+    <section id="habitaciones" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-stone-900 font-serif-colonial" data-i18n="rooms_title">Nuestras Habitaciones</h2>
+                <div class="w-16 h-1 bg-colonial-terracotta mx-auto rounded-full my-4"></div>
+                <p class="text-stone-600 text-sm md:text-base" data-i18n="rooms_subtitle">Espacios limpios, frescos y decorados con el sutil aire colonial de la ciudad para asegurar tu descanso.</p>
+            </div>
+
+            <!-- Rooms Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Room 1 -->
+                <div class="bg-stone-50 rounded-3xl overflow-hidden border border-stone-100 shadow-sm hover:shadow-md transition-all flex flex-col h-full">
+                    <div class="h-64 relative bg-stone-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&q=80&w=600" alt="Habitación Doble Estándar" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 bg-white/95 text-colonial-terracotta text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm" data-i18n="room_price1">Desde $15 / noche</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-stone-900 font-serif-colonial mb-2" data-i18n="room1_title">Habitación Doble Estándar (Ventilador)</h3>
+                        <p class="text-stone-600 text-xs sm:text-sm mb-6 flex-grow" data-i18n="room1_desc">Equipada con una cama doble muy cómoda, baño privado limpio con toallas frescas, WiFi de alta velocidad y ventilador potente para las noches de Granada.</p>
+                        <div class="border-t border-stone-200/80 pt-4 flex justify-between items-center mt-auto">
+                            <span class="text-xs text-stone-500 font-semibold"><i class="fas fa-user-friends mr-1"></i> 2 Adultos</span>
+                            <a href="https://wa.me/50584524110?text=Hola!%20Quisiera%20consultar%20disponibilidad%20para%20la%20Habitación%20Doble%20Estándar%20con%20ventilador" target="_blank" class="text-colonial-teal hover:text-colonial-terracotta text-xs font-extrabold flex items-center gap-1 transition-all uppercase tracking-wider">
+                                Consultar <i class="fas fa-arrow-right text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room 2 -->
+                <div class="bg-stone-50 rounded-3xl overflow-hidden border border-stone-100 shadow-sm hover:shadow-md transition-all flex flex-col h-full">
+                    <div class="h-64 relative bg-stone-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&q=80&w=600" alt="Habitación Doble con AC" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 bg-white/95 text-colonial-terracotta text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm" data-i18n="room_price2">Desde $22 / noche</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-stone-900 font-serif-colonial mb-2" data-i18n="room2_title">Habitación Doble Especial (A/C)</h3>
+                        <p class="text-stone-600 text-xs sm:text-sm mb-6 flex-grow" data-i18n="room2_desc">Nuestra opción más recomendada para descansar del clima caluroso de Granada. Cuenta con aire acondicionado moderno, cama doble confortable, baño privado y vista al patio.</p>
+                        <div class="border-t border-stone-200/80 pt-4 flex justify-between items-center mt-auto">
+                            <span class="text-xs text-stone-500 font-semibold"><i class="fas fa-user-friends mr-1"></i> 2 Adultos</span>
+                            <a href="https://wa.me/50584524110?text=Hola!%20Quisiera%20consultar%20disponibilidad%20para%20la%20Habitación%20Doble%20con%20Aire%20Acondicionado" target="_blank" class="text-colonial-teal hover:text-colonial-terracotta text-xs font-extrabold flex items-center gap-1 transition-all uppercase tracking-wider">
+                                Consultar <i class="fas fa-arrow-right text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room 3 -->
+                <div class="bg-stone-50 rounded-3xl overflow-hidden border border-stone-100 shadow-sm hover:shadow-md transition-all flex flex-col h-full">
+                    <div class="h-64 relative bg-stone-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&q=80&w=600" alt="Habitación Triple Familiar" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 bg-white/95 text-colonial-terracotta text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm" data-i18n="room_price3">Desde $30 / noche</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-stone-900 font-serif-colonial mb-2" data-i18n="room3_title">Habitación Triple Familiar</h3>
+                        <p class="text-stone-600 text-xs sm:text-sm mb-6 flex-grow" data-i18n="room3_desc">Perfecta para grupos de amigos, mochileros o familias pequeñas. Incluye una cama doble espaciosa y una cama individual, aire acondicionado potente y baño privado.</p>
+                        <div class="border-t border-stone-200/80 pt-4 flex justify-between items-center mt-auto">
+                            <span class="text-xs text-stone-500 font-semibold"><i class="fas fa-users mr-1"></i> Hasta 3 Personas</span>
+                            <a href="https://wa.me/50584524110?text=Hola!%20Quisiera%20consultar%20disponibilidad%20para%20la%20Habitación%20Triple%20Familiar" target="_blank" class="text-colonial-teal hover:text-colonial-terracotta text-xs font-extrabold flex items-center gap-1 transition-all uppercase tracking-wider">
+                                Consultar <i class="fas fa-arrow-right text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Services & Cafe Highlight -->
+    <section id="amenidades" class="py-20 bg-stone-50 relative">
+        <div class="absolute inset-0 colonial-pattern"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Amenities Description & Features -->
+                <div>
+                    <span class="text-colonial-terracotta font-bold text-xs tracking-widest uppercase block mb-2" data-i18n="amenities_badge">Hecho en Nicaragua con Amor</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-stone-900 font-serif-colonial mb-6" data-i18n="amenities_title">Más que un simple hospedaje, un hogar colonial</h2>
+                    <p class="text-stone-600 mb-8 leading-relaxed text-sm md:text-base" data-i18n="amenities_desc">
+                        Queremos que vivas la experiencia de un hogar tradicional granadino. Contamos con hermosas áreas comunes ajardinadas donde podrás compartir experiencias con viajeros de todo el mundo o planear tus excursiones a las Isletas, el Volcán Mombacho o el Mirador de Catarina.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-white border border-stone-100 flex items-center justify-center text-colonial-terracotta shadow-sm flex-shrink-0">
+                                <i class="fas fa-mug-hot text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-900 text-sm" data-i18n="amenity1">Café Orgánico de Cortesía</h4>
+                                <p class="text-xs text-stone-500 mt-1">Disfruta de café de altura nicaragüense recién colado cada mañana en nuestro patio.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-white border border-stone-100 flex items-center justify-center text-colonial-teal shadow-sm flex-shrink-0">
+                                <i class="fas fa-wifi text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-900 text-sm" data-i18n="amenity2">WiFi Gratis de Alta Velocidad</h4>
+                                <p class="text-xs text-stone-500 mt-1">Conexión de fibra óptica ideal para nómadas digitales y videollamadas desde el jardín.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-white border border-stone-100 flex items-center justify-center text-colonial-gold shadow-sm flex-shrink-0">
+                                <i class="fas fa-compass text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-900 text-sm" data-i18n="amenity3">Excursiones y Tours Directos</h4>
+                                <p class="text-xs text-stone-500 mt-1">Te ayudamos a reservar las mejores aventuras de la región con operadores locales confiables.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-white border border-stone-100 flex items-center justify-center text-colonial-terracotta shadow-sm flex-shrink-0">
+                                <i class="fas fa-door-open text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-900 text-sm" data-i18n="amenity4">Recepción 24 Horas</h4>
+                                <p class="text-xs text-stone-500 mt-1">Siempre listos para darte la bienvenida, sin importar la hora de llegada de tu bus o transfer.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Experience Card -->
+                <div class="relative bg-white p-6 rounded-[2.5rem] border border-stone-200/80 shadow-xl">
+                    <div class="aspect-square rounded-2xl overflow-hidden relative bg-stone-100">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=800" alt="Fresh Coffee" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-stone-900/40 flex items-end p-8">
+                            <div>
+                                <span class="bg-colonial-gold text-stone-950 text-[10px] font-black uppercase px-2.5 py-1 rounded-md mb-2 inline-block tracking-widest">El Corazón del Hospedaje</span>
+                                <h3 class="text-2xl font-bold text-white font-serif-colonial leading-tight">"Descansa en hamacas rodeado de frescas plantas y el dulce olor a café granadino recién hecho."</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Advanced Booking Calculator (WOW FACTOR) -->
+    <section id="reservar" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="bg-stone-900 text-white rounded-[3rem] p-6 sm:p-12 shadow-2xl relative overflow-hidden">
+                <div class="relative z-10">
+                    
+                    <div class="text-center max-w-xl mx-auto mb-10">
+                        <span class="text-colonial-gold font-bold text-xs uppercase tracking-widest block mb-2" data-i18n="calc_sub">Reserva Directa sin Intermediarios</span>
+                        <h3 class="text-3xl md:text-4xl font-extrabold font-serif-colonial" data-i18n="calc_title">Calcula y Cotiza en Segundos</h3>
+                        <p class="text-stone-300 text-xs sm:text-sm mt-3" data-i18n="calc_desc">Ingresa tus fechas deseadas. Nuestro sistema calculará la cantidad exacta de noches y el costo para que envíes una reserva directa a nuestro WhatsApp.</p>
+                    </div>
+
+                    <!-- Calculator Card -->
+                    <div class="bg-stone-850 p-6 sm:p-8 rounded-2xl border border-stone-800">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                            
+                            <!-- Room Select -->
+                            <div>
+                                <label class="block text-[10px] font-bold text-stone-400 uppercase tracking-wider mb-2" data-i18n="calc_room">Tipo de Habitación</label>
+                                <select id="calc-room" class="w-full bg-stone-950 text-white border border-stone-800 rounded-xl px-4 py-3 focus:outline-none focus:border-colonial-gold transition-colors text-xs">
+                                    <option value="15" selected data-name-es="Doble Estándar ($15)" data-name-en="Double Standard ($15)">Doble Estándar — $15 / noche</option>
+                                    <option value="22" data-name-es="Doble con A/C ($22)" data-name-en="Double with A/C ($22)">Doble con A/C — $22 / noche</option>
+                                    <option value="30" data-name-es="Triple Familiar ($30)" data-name-en="Triple Family ($30)">Triple Familiar — $30 / noche</option>
+                                </select>
+                            </div>
+
+                            <!-- Date In -->
+                            <div>
+                                <label class="block text-[10px] font-bold text-stone-400 uppercase tracking-wider mb-2" data-i18n="calc_date_in">Fecha de Entrada (Check-In)</label>
+                                <input type="date" id="calc-date-in" class="w-full bg-stone-950 text-white border border-stone-800 rounded-xl px-4 py-3 focus:outline-none focus:border-colonial-gold transition-colors text-xs">
+                            </div>
+
+                            <!-- Date Out -->
+                            <div>
+                                <label class="block text-[10px] font-bold text-stone-400 uppercase tracking-wider mb-2" data-i18n="calc_date_out">Fecha de Salida (Check-Out)</label>
+                                <input type="date" id="calc-date-out" class="w-full bg-stone-950 text-white border border-stone-800 rounded-xl px-4 py-3 focus:outline-none focus:border-colonial-gold transition-colors text-xs">
+                            </div>
+
+                        </div>
+
+                        <!-- Error Message Container (Custom Instead of alert) -->
+                        <div id="calc-error" class="hidden text-xs text-red-400 bg-red-950/40 border border-red-900 rounded-xl p-3 mb-6"></div>
+
+                        <!-- Summary and Send Row -->
+                        <div class="border-t border-stone-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-6">
+                            <div class="text-center sm:text-left">
+                                <span class="text-xs text-stone-400 block" id="calc-nights-display" data-i18n="calc_nights_default">1 noche de estadía</span>
+                                <span class="text-3xl font-black text-colonial-gold" id="calc-total-display">$15 USD</span>
+                                <span class="text-[9px] text-stone-500 block uppercase tracking-wider mt-1" data-i18n="cash_only_notice">*Pago en efectivo al llegar (Solo Efectivo)</span>
+                            </div>
+                            
+                            <button id="send-whatsapp-booking" class="w-full sm:w-auto bg-colonial-terracotta hover:bg-colonial-terracotta/95 text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg flex items-center justify-center gap-2 text-sm">
+                                <i class="fab fa-whatsapp text-lg"></i> <span data-i18n="calc_btn_send">Enviar Reserva por WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                </div>
+                <!-- Decorative Elements -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-colonial-teal/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location and Map Section -->
+    <section id="contacto" class="py-20 bg-stone-50 border-t border-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <div class="space-y-6">
+                    <span class="text-colonial-terracotta font-bold text-xs uppercase tracking-widest block" data-i18n="contact_badge">Ubicación Insuperable</span>
+                    <h2 class="text-3xl font-extrabold text-stone-900 font-serif-colonial" data-i18n="contact_title">Visítanos en Granada</h2>
+                    <p class="text-stone-600 leading-relaxed text-sm md:text-base" data-i18n="contact_desc">
+                        Estamos en la calle más icónica, histórica y pintoresca de la ciudad: la Calle La Calzada. La ubicación perfecta para salir a caminar, cenar o disfrutar de la vibrante cultura granadina a pie, y lo suficientemente reservado para ofrecerte paz al dormir.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-full bg-stone-200/60 flex items-center justify-center text-colonial-terracotta flex-shrink-0 mt-0.5 shadow-sm">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-800 text-sm">Dirección</h4>
+                                <p class="text-xs text-stone-500 mt-1">Calle La Calzada, de la Iglesia Catedral 3 cuadras y media al Este, Granada, Nicaragua.</p>
+                            </div>
+                        </div>
+
+                        <!-- Landline and Mobile Correctly Displayed -->
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-full bg-stone-200/60 flex items-center justify-center text-colonial-teal flex-shrink-0 mt-0.5 shadow-sm">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-800 text-sm">Teléfonos de Contacto</h4>
+                                <p class="text-xs text-stone-500 mt-1">
+                                    <span class="block"><strong>Teléfono Fijo Oficial:</strong> +505 2552 2346</span>
+                                    <span class="block mt-0.5"><strong>WhatsApp / Celular:</strong> +505 8452 4110</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Mockup Container -->
+                <div class="rounded-3xl overflow-hidden border border-stone-200 shadow-md h-96 relative bg-stone-100">
+                    <div class="absolute inset-0 bg-stone-200 flex flex-col items-center justify-center p-8 text-center bg-cover bg-center" style="background-image: linear-gradient(rgba(255,255,255,0.92), rgba(255,255,255,0.92)), url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=800');">
+                        <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-colonial-terracotta shadow-md mb-4">
+                            <i class="fas fa-map-marked-alt text-2xl animate-bounce"></i>
+                        </div>
+                        <h4 class="font-bold text-stone-900 font-serif-colonial text-xl">¿Cómo llegar?</h4>
+                        <p class="text-xs text-stone-600 max-w-sm mt-2">Estamos localizados justo a 3 cuadras y media de la emblemática Catedral Central de Granada.</p>
+                        <a href="https://maps.google.com/?q=Hospedaje+y+Cafe+Ruiz+Granada+Nicaragua" target="_blank" class="mt-6 bg-stone-900 hover:bg-stone-800 text-white font-bold px-6 py-3 rounded-xl text-xs tracking-wider uppercase transition-all shadow-sm">
+                            Abrir en Google Maps
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-white pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12 border-b border-stone-800 pb-12">
+                <div>
+                    <h3 class="text-xl font-bold font-serif-colonial text-colonial-gold mb-4">Hospedaje & Café Ruiz</h3>
+                    <p class="text-stone-400 text-xs leading-relaxed max-w-xs" data-i18n="footer_desc">Tu casa de estilo colonial y fresca hospitalidad en Granada, Nicaragua. Habitaciones económicas y un trato familiar excepcional desde hace años.</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4" data-i18n="footer_links">Enlaces rápidos</h4>
+                    <ul class="space-y-2 text-stone-400 text-xs">
+                        <li><a href="#inicio" class="hover:text-colonial-gold transition-colors">Inicio</a></li>
+                        <li><a href="#habitaciones" class="hover:text-colonial-gold transition-colors">Habitaciones</a></li>
+                        <li><a href="#amenidades" class="hover:text-colonial-gold transition-colors">Servicios & Jardín</a></li>
+                        <li><a href="#reservar" class="hover:text-colonial-gold transition-colors">Calculadora de Estadía</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Contacto Directo</h4>
+                    <ul class="space-y-3 text-stone-400 text-xs">
+                        <li class="flex items-center gap-2"><i class="fab fa-whatsapp text-colonial-gold text-sm"></i> +505 8452 4110 (Móvil)</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-phone text-colonial-gold text-sm"></i> +505 2552 2346 (Fijo)</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-map-marker-alt text-colonial-gold text-sm"></i> Calle La Calzada, Granada.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+                <p class="text-stone-500 text-[11px]">&copy; 2026 Hospedaje y Café Ruiz. Todos los derechos reservados.</p>
+                <div class="flex gap-4 text-stone-400 text-xs">
+                    <a href="https://facebook.com" target="_blank" class="hover:text-white transition-colors"><i class="fab fa-facebook-f text-lg"></i></a>
+                    <a href="https://instagram.com" target="_blank" class="hover:text-white transition-colors"><i class="fab fa-instagram text-lg"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky Call Reservation Banner -->
+    <div class="fixed bottom-0 inset-x-0 bg-white border-t border-stone-200 p-4 flex justify-between items-center z-40 md:hidden shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+        <div>
+            <span class="text-[9px] text-stone-500 uppercase block font-semibold">Habitaciones desde</span>
+            <span class="text-base font-bold text-colonial-terracotta">$15 <span class="text-xs text-stone-500 font-normal">/ noche</span></span>
+        </div>
+        <a href="https://wa.me/50584524110" target="_blank" class="bg-colonial-teal text-white font-bold px-6 py-3 rounded-xl text-xs shadow-md flex items-center gap-2">
+            <i class="fab fa-whatsapp"></i> Reservar Ahora
+        </a>
+    </div>
+
+    <!-- Script Logic and Calculations -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Mobile Menu Drawer Control
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Set default date range in booking engine (today and tomorrow)
+            const today = new Date();
+            const tomorrow = new Date();
+            tomorrow.setDate(today.getDate() + 1);
+
+            const formatDate = (date) => {
+                const year = date.getFullYear();
+                let month = (date.getMonth() + 1).toString().padStart(2, '0');
+                let day = date.getDate().toString().padStart(2, '0');
+                return `${year}-${month}-${day}`;
+            };
+
+            const checkInInput = document.getElementById('calc-date-in');
+            const checkOutInput = document.getElementById('calc-date-out');
+            
+            checkInInput.value = formatDate(today);
+            checkOutInput.value = formatDate(tomorrow);
+            
+            // Set min attributes
+            checkInInput.min = formatDate(today);
+            checkOutInput.min = formatDate(tomorrow);
+
+            // Interactive Live Booking Calculator Logic
+            const roomSelect = document.getElementById('calc-room');
+            const totalDisplay = document.getElementById('calc-total-display');
+            const nightsDisplay = document.getElementById('calc-nights-display');
+            const sendButton = document.getElementById('send-whatsapp-booking');
+            const errorContainer = document.getElementById('calc-error');
+
+            function calculateEstimate() {
+                errorContainer.classList.add('hidden');
+                errorContainer.innerText = "";
+
+                const roomPrice = parseFloat(roomSelect.value);
+                const d1 = new Date(checkInInput.value);
+                const d2 = new Date(checkOutInput.value);
+
+                if (isNaN(d1.getTime()) || isNaN(d2.getTime())) {
+                    return;
+                }
+
+                // Calculate difference in nights
+                const differenceInTime = d2.getTime() - d1.getTime();
+                const differenceInNights = Math.ceil(differenceInTime / (1000 * 3600 * 24));
+
+                if (differenceInNights <= 0) {
+                    const errMsg = currentLang === 'es' ? 
+                        "La fecha de salida debe ser posterior a la fecha de entrada." : 
+                        "The Check-Out date must be after the Check-In date.";
+                    errorContainer.innerText = errMsg;
+                    errorContainer.classList.remove('hidden');
+                    totalDisplay.innerText = "$0 USD";
+                    nightsDisplay.innerText = currentLang === 'es' ? "0 noches" : "0 nights";
+                    return;
+                }
+
+                const total = roomPrice * differenceInNights;
+                totalDisplay.innerText = `$${total} USD`;
+                
+                if (currentLang === 'es') {
+                    nightsDisplay.innerText = differenceInNights === 1 ? "1 noche de estadía" : `${differenceInNights} noches de estadía`;
+                } else {
+                    nightsDisplay.innerText = differenceInNights === 1 ? "1 night stay" : `${differenceInNights} nights stay`;
+                }
+            }
+
+            roomSelect.addEventListener('change', calculateEstimate);
+            checkInInput.addEventListener('change', () => {
+                // Ensure checkout min date is dynamically adjusted
+                const dIn = new Date(checkInInput.value);
+                const dMinOut = new Date(dIn);
+                dMinOut.setDate(dIn.getDate() + 1);
+                checkOutInput.min = formatDate(dMinOut);
+                
+                if (new Date(checkOutInput.value) <= dIn) {
+                    checkOutInput.value = formatDate(dMinOut);
+                }
+                calculateEstimate();
+            });
+            checkOutInput.addEventListener('change', calculateEstimate);
+
+            // Trigger initial calculation
+            calculateEstimate();
+
+            // Send Custom Styled WhatsApp Booking Message
+            sendButton.addEventListener('click', () => {
+                const selectedOption = roomSelect.options[roomSelect.selectedIndex];
+                const roomName = currentLang === 'es' ? selectedOption.getAttribute('data-name-es') : selectedOption.getAttribute('data-name-en');
+                const dIn = checkInInput.value;
+                const dOut = checkOutInput.value;
+                
+                const d1 = new Date(dIn);
+                const d2 = new Date(dOut);
+                const differenceInNights = Math.ceil((d2.getTime() - d1.getTime()) / (1000 * 3600 * 24));
+
+                if (differenceInNights <= 0) {
+                    return;
+                }
+
+                const price = parseFloat(roomSelect.value) * differenceInNights;
+
+                let message = "";
+                if (currentLang === 'es') {
+                    message = `🏨 ¡Hola Hospedaje Ruiz Granada! Me gustaría solicitar una reserva directa:\n\n✨ Habitación: ${roomName}\n📅 Fecha de Entrada: ${dIn}\n📅 Fecha de Salida: ${dOut}\n🌙 Total noches: ${differenceInNights}\n💰 Costo Estimado Directo: $${price} USD\n\n¿Cuentan con disponibilidad para estas fechas? ¡Muchas gracias!`;
+                } else {
+                    message = `🏨 Hello Hospedaje Ruiz Granada! I would like to make a direct reservation inquiry:\n\n✨ Room Type: ${roomName}\n📅 Check-In Date: ${dIn}\n📅 Check-Out Date: ${dOut}\n🌙 Total Nights: ${differenceInNights}\n💰 Direct Price Estimate: $${price} USD\n\nDo you have availability for these dates? Thank you so much!`;
+                }
+
+                const encodedText = encodeURIComponent(message);
+                window.open(`https://wa.me/50584524110?text=${encodedText}`, '_blank');
+            });
+
+            // Dual Language Translation Engine Matrix
+            const translations = {
+                es: {
+                    nav_home: "Inicio",
+                    nav_rooms: "Habitaciones",
+                    nav_amenities: "Servicios",
+                    nav_calc: "Calcular Estadía",
+                    nav_contact: "Contacto",
+                    hero_desc: "Descubre la calidez y hospitalidad nicaragüense auténtica. Habitaciones cómodas y frescas, exuberantes patios internos, jardín natural y el mejor café recién colado.",
+                    hero_cta: "Reservar Directo por WhatsApp",
+                    hero_secondary: "Ver Habitaciones",
+                    hero_trust: "Garantía de Mejor Precio Directo",
+                    direct_title: "¿Por qué reservar directamente en nuestro sitio?",
+                    direct_desc: "Evitas las comisiones del 20% de Booking.com y garantizas tarifas de mochilero exclusivas.",
+                    direct_btn: "Cotizar Estadía",
+                    rooms_title: "Nuestras Habitaciones",
+                    rooms_subtitle: "Espacios limpios, frescos y decorados con el sutil aire colonial de la ciudad para asegurar tu descanso.",
+                    room_price1: "Desde $15 / noche",
+                    room_price2: "Desde $22 / noche",
+                    room_price3: "Desde $30 / noche",
+                    room1_title: "Habitación Doble Estándar (Ventilador)",
+                    room1_desc: "Equipada con una cama doble muy cómoda, baño privado limpio con toallas frescas, WiFi de alta velocidad y ventilador potente para las noches de Granada.",
+                    room2_title: "Habitación Doble Especial (A/C)",
+                    room2_desc: "Nuestra opción más recomendada para descansar del clima caluroso de Granada. Cuenta con aire acondicionado moderno, cama doble confortable, baño privado y vista al patio.",
+                    room3_title: "Habitación Triple Familiar",
+                    room3_desc: "Perfecta para grupos de amigos, mochileros o familias pequeñas. Incluye una cama doble espaciosa y una cama individual, aire acondicionado potente y baño privado.",
+                    amenities_badge: "Hecho en Nicaragua con Amor",
+                    amenities_title: "Más que un simple hospedaje, un hogar colonial",
+                    amenities_desc: "Queremos que vivas la experiencia de un hogar tradicional granadino. Contamos con hermosas áreas comunes ajardinadas donde podrás compartir experiencias con viajeros de todo el mundo o planear tus excursiones a las Isletas, el Volcán Mombacho o el Mirador de Catarina.",
+                    amenity1: "Café Orgánico de Cortesía",
+                    amenity2: "WiFi Gratis de Alta Velocidad",
+                    amenity3: "Excursiones y Tours Directos",
+                    amenity4: "Recepción 24 Horas",
+                    calc_sub: "Reserva Directa sin Intermediarios",
+                    calc_title: "Calcula y Cotiza en Segundos",
+                    calc_desc: "Ingresa tus fechas deseadas. Nuestro sistema calculará la cantidad exacta de noches y el costo para que envíes una reserva directa a nuestro WhatsApp.",
+                    calc_room: "Tipo de Habitación",
+                    calc_date_in: "Fecha de Entrada (Check-In)",
+                    calc_date_out: "Fecha de Salida (Check-Out)",
+                    calc_nights_default: "1 noche de estadía",
+                    cash_only_notice: "*Pago en efectivo al llegar (Solo Efectivo)",
+                    calc_btn_send: "Enviar Reserva por WhatsApp",
+                    contact_badge: "Ubicación Insuperable",
+                    contact_title: "Visítanos en Granada",
+                    contact_desc: "Estamos en la calle más icónica, histórica y pintoresca de la ciudad: la Calle La Calzada. La ubicación perfecta para salir a caminar, cenar o disfrutar de la vibrante cultura granadina a pie, y lo suficientemente reservado para ofrecerte paz al dormir.",
+                    footer_desc: "Tu casa de estilo colonial y fresca hospitalidad en Granada, Nicaragua. Habitaciones económicas y un trato familiar excepcional desde hace años.",
+                    footer_links: "Enlaces rápidos"
+                },
+                en: {
+                    nav_home: "Home",
+                    nav_rooms: "Rooms",
+                    nav_amenities: "Amenities",
+                    nav_calc: "Calculate Stay",
+                    nav_contact: "Contact",
+                    hero_desc: "Discover real Nicaraguan warmth and hospitality. Cozy, cool rooms, lush garden courtyards, social lounge areas, and freshly brewed coffee daily.",
+                    hero_cta: "Book Direct via WhatsApp",
+                    hero_secondary: "View Rooms",
+                    hero_trust: "Direct Booking Best Rate Guarantee",
+                    direct_title: "Why book directly on our website?",
+                    direct_desc: "Skip Booking.com's 20% fees and secure exclusive budget-friendly backpacker rates.",
+                    direct_btn: "Calculate Stay",
+                    rooms_title: "Our Rooms",
+                    rooms_subtitle: "Clean, breezy, and charmingly decorated with Granada's signature colonial touch for a perfect rest.",
+                    room_price1: "From $15 / night",
+                    room_price2: "From $22 / night",
+                    room_price3: "From $30 / night",
+                    room1_title: "Standard Double Room (Fan)",
+                    room1_desc: "Equipped with a very comfortable double bed, pristine private bathroom with fresh towels, high-speed WiFi, and a strong wall fan for Granada's nights.",
+                    room2_title: "Special Double Room (A/C)",
+                    room2_desc: "Our highly recommended option to cool off. Features modern air conditioning, a cozy double bed, private bathroom, and relaxing courtyard views.",
+                    room3_title: "Triple Family Room",
+                    room3_desc: "Perfect for friends, backpackers, or small families. Features one spacious double bed and one single bed, powerful air conditioning, and private bathroom.",
+                    amenities_badge: "Made in Nicaragua with Love",
+                    amenities_title: "More than a typical hostel, a colonial home",
+                    amenities_desc: "We want you to feel the comforting warmth of home. Relax in beautiful green common spaces, share stories with travelers from all over the world, or easily plan your trips to the Isletas, Mombacho Volcano, or Catarina.",
+                    amenity1: "Complimentary Organic Coffee",
+                    amenity2: "Free High-Speed Fiber WiFi",
+                    amenity3: "Local Excursions & Tours",
+                    amenity4: "24-Hour Reception Desk",
+                    calc_sub: "Direct Booking - No Intermediaries",
+                    calc_title: "Calculate & Quote in Seconds",
+                    calc_desc: "Enter your desired dates. Our engine will calculate the exact number of nights and cost so you can send a direct inquiry to our WhatsApp.",
+                    calc_room: "Room Type",
+                    calc_date_in: "Check-In Date",
+                    calc_date_out: "Check-Out Date",
+                    calc_nights_default: "1 night stay",
+                    cash_only_notice: "*Payment in cash upon arrival (Cash Only)",
+                    calc_btn_send: "Send WhatsApp Inquiry",
+                    contact_badge: "Unbeatable Location",
+                    contact_title: "Visit Us in Granada",
+                    contact_desc: "Located on the most famous, historic, and iconic street in the country: Calle La Calzada. The ultimate spot for walking, dining, and taking in local culture, yet quiet enough inside for peaceful sleep.",
+                    footer_desc: "Your cozy colonial-style home in Granada, Nicaragua. Offering low-cost rooms and outstanding family hospitality for years.",
+                    footer_links: "Quick Links"
+                }
+            };
+
+            let currentLang = 'es';
+            const langToggles = [document.getElementById('langToggle'), document.getElementById('langToggleMobile')];
+
+            function updateLang() {
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (translations[currentLang][key]) {
+                        el.innerText = translations[currentLang][key];
+                    }
+                });
+                
+                // Redraw option tags dynamically inside room selector
+                const selectEl = document.getElementById('calc-room');
+                if (selectEl) {
+                    Array.from(selectEl.options).forEach(opt => {
+                        const esText = opt.getAttribute('data-name-es');
+                        const enText = opt.getAttribute('data-name-en');
+                        const price = opt.value;
+                        if (currentLang === 'es') {
+                            opt.text = `${esText.split('(')[0]} — $${price} / noche`;
+                        } else {
+                            opt.text = `${enText.split('(')[0]} — $${price} / night`;
+                        }
+                    });
+                }
+                
+                calculateEstimate();
+            }
+
+            langToggles.forEach(toggle => {
+                if(toggle) {
+                    toggle.addEventListener('click', () => {
+                        currentLang = currentLang === 'es' ? 'en' : 'es';
+                        
+                        // Sync buttons text
+                        langToggles.forEach(btn => {
+                            if (btn.id === 'langToggleMobile') {
+                                btn.innerText = currentLang === 'es' ? 'EN' : 'ES';
+                            }
+                        });
+                        
+                        updateLang();
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
